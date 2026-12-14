@@ -6,6 +6,19 @@
 
 ---
 
+## 0.5.2 — 2026-12-14
+
+**DSH 0.3 上装得起来，带图片的对话也不再一开口就断**
+
+- 现象一：DSH 升到 0.3.0-rc.1 后本插件被判 `incompatible-version` 整包跳过 —— 模型列表里没有 Qoder，插件页里也没有它的卡片。不是代码报错，是清单里的版本范围只写到 `0.2.x`，新版宿主按范围直接拒收。
+- 修复一：8 条 `@deepseek-ai/dsh-*` 依赖范围上限从 `<0.3` 放宽到 `<0.4.0-0`（下限保持 `0.2.0-rc.0`，0.2 老宿主照旧可用）；`@earendil-works/pi-ai` 的上限从 `<0.88.0` 放宽到 `<2.0.0-0`，当前宿主带的是 1.9.0。
+- 客户端清单里 `@deepseek-ai/dsh-client-ui-settings-plugins` 在 0.3 已不存在（插件页拆成了 `dsh-client-ui-plugin-manager` 等包）。这个依赖本就不是卡片渲染的前提，直接去掉，注入列表只保留 `client-ui-settings`、`client-ui-slots`、`client-locale` —— 这三个包 0.2 和 0.3 都有，两个版本通用。
+- 现象二：装好之后，Qoder 路由下**凡是带图片的一轮必定立刻失败**，报 `INVALID_ATTACHMENT_REF: Image request maxImageBytes must be a positive integer.`，一个字节都没发到网关；纯文本对话正常，换 DeepSeek 官方路由发同一张图也正常。
+- 根因二：0.3 的单图字节上限多了一个除数 `requestImageBudgetCount`（宿主 `resolveProfiles` 给字典路由补默认值 20），而本插件的 profile 是手工拼的，不走那个解析器，于是 `maxRequestImageBytes / undefined` 得到 `NaN`，`Math.min(NaN, …)` 一路传到附件层，被 `checkedInteger` 判非法。**与图片大小无关**：867 KB 的截图和 1×1 的图一样崩，也不代表模型不支持图片（那会报 `UNSUPPORTED_CONTENT`，代码不同）。
+- 修复二：profile 补齐 `requestImageBudgetCount: 20` 与 `maxImageBytes: 1 MiB`，并把聚合预算从 20 MiB 提到 32 MiB —— 20 MiB 摊 20 份每图只有 768 KiB，32 MiB 才保住原先承诺的每图 1 MiB（20 图 × 1 MiB = 20 MiB，仍在聚合上限内）。
+- 验证（0.3.0-rc.1 实测）：插件行 `include:llm-qoder` 已挂载、无告警；LLM 提供方列表出现 `qoder — Qoder` 并能列出模型 `DeepSeek-Flash`；设置页插件卡片槽位里 `@eghrhegpe/dsh-connect-qoder` 与 `dsh-connect-qoder` 两个 key 都注册成 active。图片路径用宿主 `app.asar` 里自带的 `resolveImageRequestBudget` 与 `checkedInteger` 复算补丁后的 profile：单图硬上限 `1048576`、校验通过；升级前 131 个带图会话里 `qoder/DeepSeek-Flash` 均正常出图，可证能力本身没问题。
+- 另外：`PiAiAdapter` 的构造参数（`profiles`/`auth`/`resolveApiKey`/`resolveAttachments`/`resolveImageAccess`）与 `ctx.llm.registerAdapter`、`registerConfigurableProviders` 的签名在 0.3.0-rc.1 未变 —— 变的是 profile 里被读取的字段集合，这正是现象二的来源。
+
 ## 0.5.1 — 2026-11-06
 
 **长参数工具调用不再把整轮对话打崩**

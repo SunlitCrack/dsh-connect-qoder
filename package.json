@@ -2,7 +2,7 @@
   "name": "@eghrhegpe/dsh-connect-qoder",
   "displayName": "DSH Connect Qoder",
   "description": "Bring the Qoder models already signed in on this machine into DeepSeek Harness with zero configuration.",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": "eghrhegpe",
   "homepage": "https://github.com/eghrhegpe/dsh-connect-qoder",
   "repository": {
@@ -80,7 +80,6 @@
       "inject": [
         "@deepseek-ai/dsh-client-ui-settings",
         "@deepseek-ai/dsh-client-ui-slots",
-        "@deepseek-ai/dsh-client-ui-settings-plugins",
         "@deepseek-ai/dsh-client-locale"
       ],
       "platform": "web"
@@ -88,16 +87,16 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.4 <5.0.0",
-    "@deepseek-ai/dsh-client-locale": ">=0.2.0-rc.0 <0.3",
-    "@deepseek-ai/dsh-client-ui-settings": ">=0.2.0-rc.0 <0.3",
-    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.0-rc.0 <0.3",
-    "@deepseek-ai/dsh-home-paths": ">=0.2.0-rc.0 <0.3",
-    "@deepseek-ai/dsh-host-webserver": ">=0.2.0-rc.0 <0.3",
-    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.0 <0.3",
-    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.0-rc.0 <0.3",
-    "@deepseek-ai/dsh-settings": ">=0.2.0-rc.0 <0.3",
+    "@deepseek-ai/dsh-client-locale": ">=0.2.0-rc.0 <0.4.0-0",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.2.0-rc.0 <0.4.0-0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.2.0-rc.0 <0.4.0-0",
+    "@deepseek-ai/dsh-home-paths": ">=0.2.0-rc.0 <0.4.0-0",
+    "@deepseek-ai/dsh-host-webserver": ">=0.2.0-rc.0 <0.4.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.0 <0.4.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.0-rc.0 <0.4.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.2.0-rc.0 <0.4.0-0",
     "@deepseek-ai/schemastery": "^3.18.3",
-    "@earendil-works/pi-ai": ">=0.85.0 <0.88.0"
+    "@earendil-works/pi-ai": ">=0.85.0 <2.0.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
